@@ -1,0 +1,456 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-pink: #FFB6C1;
+  --light-pink: #FFE4E9;
+  --medium-pink: #FFC0CB;
+  --dark-pink: #FF69B4;
+  --text-color: #5D5D5D;
+  --bg-color: #FFF9FB;
+  --card-bg: #FFFFFF;
+  --border-color: #FFD1DC;
+  --success-color: #98FB98;
+  --warning-color: #FFD700;
+  --progress-color: #FF69B4;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+.App {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* ===== ШАПКА ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 30px;
+  margin-bottom: 40px;
+  background: linear-gradient(135deg, #FFE4E9 0%, #FFB6C1 100%);
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(255, 182, 193, 0.2);
+}
+
+header h1 {
+  font-size: 28px;
+  color: #FF69B4;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+header p {
+  color: #888;
+  font-size: 14px;
+}
+
+/* ===== ПРОГРЕСС БАР ===== */
+.progress-container {
+  flex: 1;
+  max-width: 350px;
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.progress-container span {
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.progress-bar {
+  height: 12px;
+  background: var(--light-pink);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-pink), var(--dark-pink));
+  transition: width 0.5s ease;
+  border-radius: 6px;
+}
+
+/* ===== КНОПКИ ===== */
+.file-input {
+  padding: 10px 20px;
+  background: var(--dark-pink);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  margin-left: 10px;
+  box-shadow: 0 2px 5px rgba(255, 105, 180, 0.2);
+}
+
+.file-input:hover {
+  background: #FF1493;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(255, 105, 180, 0.3);
+}
+
+.file-input:disabled {
+  background: #CCC;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===== СЕТКА КАРТОЧЕК ===== */
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.roadmap-card {
+  padding: 25px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: var(--card-bg);
+  border: 2px solid var(--border-color);
+  box-shadow: 0 4px 15px rgba(255, 182, 193, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.roadmap-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  transition: all 0.3s ease;
+}
+
+.roadmap-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(255, 182, 193, 0.2);
+}
+
+/* СТАТУСЫ КАРТОЧЕК */
+.status-not-started {
+  border-color: #E0E0E0;
+}
+
+.status-not-started::before {
+  background: #E0E0E0;
+}
+
+.status-in-progress {
+  border-color: var(--warning-color);
+}
+
+.status-in-progress::before {
+  background: var(--warning-color);
+}
+
+.status-completed {
+  border-color: var(--success-color);
+}
+
+.status-completed::before {
+  background: var(--success-color);
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: white;
+}
+
+.status-not-started .status-badge {
+  background: #BDBDBD;
+}
+
+.status-in-progress .status-badge {
+  background: var(--warning-color);
+}
+
+.status-completed .status-badge {
+  background: #4CAF50;
+}
+
+.roadmap-card h3 {
+  font-size: 18px;
+  color: #5D5D5D;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.roadmap-card p {
+  color: #888;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+/* ===== ДЕТАЛЬНАЯ СТРАНИЦА ===== */
+.detail-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 40px;
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(255, 182, 193, 0.1);
+  border: 2px solid var(--border-color);
+}
+
+.back-button {
+  background: var(--medium-pink);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-bottom: 30px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(255, 182, 193, 0.3);
+}
+
+.back-button:hover {
+  background: var(--dark-pink);
+  transform: translateX(-3px);
+}
+
+.notes-section {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 2px dashed var(--border-color);
+}
+
+.notes-textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 20px;
+  background: var(--light-pink);
+  border: 2px solid var(--primary-pink);
+  border-radius: 15px;
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 14px;
+  margin-bottom: 20px;
+  resize: vertical;
+  transition: all 0.3s ease;
+}
+
+.notes-textarea:focus {
+  outline: none;
+  border-color: var(--dark-pink);
+  box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.1);
+}
+
+.status-controls {
+  display: flex;
+  gap: 15px;
+  margin: 25px 0;
+  flex-wrap: wrap;
+}
+
+.status-btn {
+  padding: 10px 20px;
+  border: 2px solid;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.status-btn:nth-child(1) {
+  border-color: #BDBDBD;
+  color: #BDBDBD;
+}
+
+.status-btn:nth-child(1):hover {
+  background: #BDBDBD;
+  color: white;
+}
+
+.status-btn:nth-child(2) {
+  border-color: var(--warning-color);
+  color: var(--warning-color);
+}
+
+.status-btn:nth-child(2):hover {
+  background: var(--warning-color);
+  color: white;
+}
+
+.status-btn:nth-child(3) {
+  border-color: #4CAF50;
+  color: #4CAF50;
+}
+
+.status-btn:nth-child(3):hover {
+  background: #4CAF50;
+  color: white;
+}
+
+.btn-save {
+  background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+  color: white;
+  padding: 15px 35px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+}
+
+.btn-save:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 105, 180, 0.4);
+}
+
+.btn-save:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===== СОСТОЯНИЯ ===== */
+.loading {
+  text-align: center;
+  padding: 80px;
+  color: var(--text-color);
+}
+
+.loading h3 {
+  color: var(--dark-pink);
+  margin-bottom: 15px;
+}
+
+.error {
+  text-align: center;
+  padding: 40px;
+  background: var(--light-pink);
+  border-radius: 20px;
+  border: 2px solid var(--primary-pink);
+  margin: 40px 0;
+}
+
+/* ===== ДАТА ИНПУТ ===== */
+input[type="date"] {
+  padding: 10px 15px;
+  border: 2px solid var(--primary-pink);
+  border-radius: 10px;
+  font-family: inherit;
+  color: var(--text-color);
+  background: white;
+  margin-top: 10px;
+}
+
+input[type="date"]:focus {
+  outline: none;
+  border-color: var(--dark-pink);
+  box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.1);
+}
+
+/* ===== ССЫЛКИ ===== */
+a {
+  color: var(--dark-pink);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #FF1493;
+  text-decoration: underline;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+  
+  .progress-container {
+    max-width: 100%;
+    width: 100%;
+  }
+  
+  .roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .detail-container {
+    margin: 20px;
+    padding: 25px;
+  }
+  
+  .status-controls {
+    flex-direction: column;
+  }
+  
+  .status-btn {
+    width: 100%;
+  }
+}
+
+/* ===== АНИМАЦИИ ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.roadmap-card, .detail-container {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--light-pink);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-pink);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dark-pink);
+}
